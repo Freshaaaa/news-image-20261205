@@ -1,61 +1,47 @@
-"""Saturday 5 December 2026 - news-image entry courier.
+"""Courier for the 5 December 2026 news image.
 
-The front page is already drawn: poster.html holds the 1024x1024
-newspaper page as flat vector art plus real text, and a headless
-browser screenshotted it to entry.png. This script only ferries those
-bytes to the output folder. It checks the file is a genuine PNG of
-the right dimensions and under the size cap, then copies it out.
-No network, no clock, no randomness: run it twice and both outputs
-match byte for byte.
+The front page lives in entry.png already: poster.html draws the
+1024x1024 newspaper page and a headless browser screenshotted it.
+This script only places those bytes where the harness expects them,
+after confirming the file is a real PNG of the right size and under
+the cap. No network, no clock, no randomness, so two runs agree
+byte for byte.
 """
-
-from __future__ import annotations
 
 import hashlib
 import os
-import struct
+import shutil
 import sys
 from pathlib import Path
-from typing import NoReturn
-
-PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
-BYTE_CAP = 1_048_576
-OUTPUT_NAME = "entry.png"
-PAGE_SIDE = 1024
-
-
-def fail(reason: str) -> NoReturn:
-    """Report a problem and exit non-zero."""
-    print(f"error: {reason}", file=sys.stderr)
-    raise SystemExit(1)
-
-
-def load_image(repo_dir: Path) -> bytes:
-    """Read entry.png and confirm it is a PNG of the right shape."""
-    image_path = repo_dir / OUTPUT_NAME
-    blob = image_path.read_bytes()
-    if blob[:8] != PNG_MAGIC:
-        fail(f"{OUTPUT_NAME} is not a PNG file")
-    if len(blob) > BYTE_CAP:
-        fail(f"{OUTPUT_NAME} is {len(blob)} bytes, over the 1 MiB cap")
-    width, height = struct.unpack(">II", blob[16:24])
-    if (width, height) != (PAGE_SIDE, PAGE_SIDE):
-        fail(f"{OUTPUT_NAME} is {width}x{height}, expected {PAGE_SIDE}x{PAGE_SIDE}")
-    return blob
 
 
 def main() -> int:
-    """Copy entry.png into the output directory and print its hash."""
-    repo_dir = Path(__file__).resolve().parent
-    blob = load_image(repo_dir)
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(exist_ok=True, parents=True)
-    destination = output_dir / OUTPUT_NAME
-    destination.write_bytes(blob)
-    digest = hashlib.sha256(blob).hexdigest()[:16]
-    print(f"wrote {destination} ({len(blob)} bytes, sha256 {digest})")
+    """Verify entry.png and copy it to the output directory."""
+    here = Path(__file__).parent
+    src = here / "entry.png"
+    raw = src.read_bytes()
+    # PNG signature, written out byte by byte: 89 50 4E 47 0D 0A 1A 0A
+    sig = bytes((0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A))
+    if raw[:8] != sig:
+        print("error: entry.png is not a PNG file", file=sys.stderr)
+        return 1
+    if len(raw) > 1048576:
+        print(f"error: entry.png is {len(raw)} bytes, over the 1 MiB cap", file=sys.stderr)
+        return 1
+    # The IHDR chunk starts at byte 8; its data holds width then height,
+    # each four bytes big-endian, starting at offsets 16 and 20.
+    w = int.from_bytes(raw[16:20], "big")
+    h = int.from_bytes(raw[20:24], "big")
+    if (w, h) != (1024, 1024):
+        print(f"error: entry.png is {w}x{h}, expected 1024x1024", file=sys.stderr)
+        return 1
+    outdir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    outdir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, outdir / "entry.png")
+    digest = hashlib.sha256(raw).hexdigest()[:16]
+    print(f"wrote {outdir / 'entry.png'} ({len(raw)} bytes, sha256 {digest})")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
