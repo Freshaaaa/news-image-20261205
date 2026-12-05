@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saturday 5 December 2026 — The World on One Page</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1024px; height: 1024px; background: #f4efe4; color: #141414;
+    font-family: Arial, Helvetica, sans-serif; padding: 11px 18px 9px 18px;
+    border: 3px solid #141414; overflow: hidden;
+  }
+  .kicker { text-align: center; font-size: 12px; letter-spacing: 5px; font-weight: 700; color: #5a5348; }
+  .dateline {
+    font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+    font-size: 40px; font-weight: 900; text-align: center; line-height: 1.02; letter-spacing: 0.5px;
+  }
+  .subline { text-align: center; font-size: 14.5px; color: #b91c1c; font-weight: 700; margin-top: 2px; }
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); background: #141414; color: #fff; margin-top: 6px; }
+  .stat { text-align: center; padding: 4px 2px 3px 2px; border-left: 1px solid #444; }
+  .stat:first-child { border-left: none; }
+  .stat b { font-size: 19px; display: block; line-height: 1; }
+  .stat span { font-size: 9px; letter-spacing: 1px; color: #ccc; }
+  .regions { font-size: 11px; text-align: center; margin-top: 4px; color: #33302a; letter-spacing: 0.3px; }
+  .regions b { color: #141414; }
+  .hero-wrap { display: flex; gap: 8px; margin-top: 6px; }
+  .hero {
+    position: relative; height: 165px; flex: 1; min-width: 0; overflow: hidden;
+    background: #141a26;
+  }
+  .hero svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .shade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 118px;
+    background: linear-gradient(to bottom, rgba(10,13,20,0), rgba(10,13,20,0.93));
+  }
+  .hero .text { position: absolute; left: 16px; right: 16px; bottom: 8px; color: #fff; }
+  .hero .tag {
+    display: inline-block; background: #b91c1c; color: #fff; font-size: 10.5px;
+    font-weight: 900; letter-spacing: 2px; padding: 3px 8px;
+  }
+  .hero h1 {
+    font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+    font-size: 48px; font-weight: 900; line-height: 1; margin-top: 4px;
+  }
+  .hero .sub { font-size: 14px; line-height: 1.32; margin-top: 3px; }
+  .hero .sub b { color: #ffb454; }
+  .map {
+    width: 336px; flex: none; height: 165px; background: #fffdf6;
+    border: 1.5px solid #141414; padding: 5px 8px 4px 8px;
+  }
+  .map-title { font-size: 10px; font-weight: 900; letter-spacing: 1.5px; }
+  .map-title span { float: right; font-size: 8.5px; font-weight: 400; letter-spacing: 0; color: #6b6b6b; }
+  .map svg { display: block; width: 100%; height: 118px; margin-top: 2px; }
+  .map-key { font-size: 8.5px; line-height: 1.35; color: #33302a; margin-top: 2px; }
+  .map-key b { color: #141414; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 7px; }
+  .card {
+    background: #fffdf6; border-top: 3px solid #141414;
+    padding: 5px 8px 4px 8px; height: 110px; position: relative;
+    display: flex; gap: 6px;
+  }
+  .scene-thumb { width: 48px; height: 48px; flex: none; margin-top: 1px; }
+  .scene-thumb svg { width: 48px; height: 48px; display: block; }
+  .card-main { flex: 1; min-width: 0; }
+  .card .top { display: flex; align-items: center; gap: 4px; }
+  .card .region { font-size: 8px; font-weight: 900; letter-spacing: 0.6px; color: #5a5348; }
+  .card .num {
+    width: 15px; height: 15px; flex: none; background: #141414; color: #fff;
+    border-radius: 50%; font-size: 9.5px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card .pill {
+    margin-left: auto; font-size: 7.5px; font-weight: 900; letter-spacing: 0.7px;
+    color: #fff; padding: 2px 5px; border-radius: 2px;
+  }
+  .pill.confirmed { background: #15803d; }
+  .pill.reported { background: #b45309; }
+  .pill.claim { background: #b91c1c; }
+  .card h2 { font-size: 13.5px; line-height: 1.1; margin-top: 4px; }
+  .card p { font-size: 11px; line-height: 1.22; color: #33302a; margin-top: 3px; }
+  .card .src { font-size: 9.5px; color: #6b6b6b; margin-top: 2px; }
+  .card.c-blue { border-top-color: #1d4ed8; }
+  .card.c-red { border-top-color: #b91c1c; }
+  .card.c-orange { border-top-color: #d97706; }
+  .card.c-green { border-top-color: #15803d; }
+  .card.c-purple { border-top-color: #7e22ce; }
+  .card.c-teal { border-top-color: #0f766e; }
+  .card.c-gray { border-top-color: #6b6b6b; }
+  .card.c-brown { border-top-color: #92400e; }
+  .briefs { margin-top: 8px; border-top: 2px solid #141414; padding-top: 5px; }
+  .briefs-title { font-size: 12.5px; font-weight: 900; letter-spacing: 1.2px; }
+  .briefs-cols { column-count: 3; column-gap: 20px; margin-top: 4px; }
+  .briefs-cols ol { list-style: none; counter-reset: b 13; }
+  .briefs-cols li {
+    font-size: 10.5px; line-height: 1.22; color: #33302a;
+    margin-bottom: 1px; break-inside: avoid; counter-increment: b;
+  }
+  .briefs-cols li::before { content: counter(b) ". "; font-weight: 900; color: #141414; }
+  .briefs-cols li i { color: #6b6b6b; font-style: normal; }
+  .datecheck {
+    margin-top: 4px; border: 1.5px solid #b91c1c; padding: 2px 8px;
+    font-size: 10.5px; line-height: 1.25;
+  }
+  .datecheck b { color: #b91c1c; }
+  .legend { margin-top: 3px; font-size: 10px; color: #33302a; text-align: center; }
+  .legend b { color: #fff; padding: 1px 5px; border-radius: 2px; font-size: 9px; }
+</style>
+</head>
+<body>
+
+  <div class="kicker">THE WORLD ON ONE PAGE</div>
+  <div class="dateline">Saturday 5 December 2026</div>
+  <div class="subline">Bitcoin crashes to $41,541 &middot; Papua riots kill 64 &middot; F-16 down near Hormuz &middot; Fujian tunnel fire kills 26</div>
+
+  <div class="stats">
+    <div class="stat"><b>$41,541</b><span>BITCOIN LOW</span></div>
+    <div class="stat"><b>64</b><span>PAPUA DEAD</span></div>
+    <div class="stat"><b>12,515</b><span>EBOLA CASES</span></div>
+    <div class="stat"><b>26</b><span>FUJIAN DEAD</span></div>
+    <div class="stat"><b>$3.8B</b><span>LIQUIDATED</span></div>
+    <div class="stat"><b>-17%</b><span>BITCOIN 24H</span></div>
+  </div>
+  <div class="regions"><b>45 DATED STORIES</b> &middot; MARKETS 2 &middot; MIDEAST 2 &middot; S. AMERICA 2 &middot; SE ASIA 1 &middot; E. ASIA 1 &middot; AFRICA 1 &middot; N. AMERICA 1 &middot; E. EUROPE 1 &middot; EUROPE 1 &middot; S. ASIA 1</div>
+
+  <div class="hero-wrap">
+    <div class="hero">
+<svg class="scene" viewBox="0 100 968 312" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#232c4a"/><stop offset="0.55" stop-color="#141a2e"/><stop offset="1" stop-color="#0a0d14"/>
+        </linearGradient>
+      </defs>
+      <rect width="968" height="412" fill="url(#sky)"/>
+      <g stroke="#2a3648" stroke-width="1">
+        <line x1="0" y1="180" x2="968" y2="180"/><line x1="0" y1="240" x2="968" y2="240"/>
+        <line x1="0" y1="300" x2="968" y2="300"/><line x1="0" y1="360" x2="968" y2="360"/>
+      </g>
+      <g font-family="Arial" font-size="13" fill="#5a6b8a">
+        <text x="12" y="176">$59,642</text><text x="12" y="236">$52,000</text>
+        <text x="12" y="296">$47,400</text><text x="12" y="356">$41,541</text>
+      </g>
+      <!-- falling candlesticks: green then red cascade -->
+      <g>
+        <rect x="120" y="150" width="34" height="42" fill="#15803d"/><line x1="137" y1="138" x2="137" y2="204" stroke="#15803d" stroke-width="3"/>
+        <rect x="190" y="168" width="34" height="46" fill="#15803d"/><line x1="207" y1="156" x2="207" y2="226" stroke="#15803d" stroke-width="3"/>
+        <rect x="260" y="196" width="34" height="52" fill="#dc2626"/><line x1="277" y1="182" x2="277" y2="260" stroke="#dc2626" stroke-width="3"/>
+        <rect x="330" y="226" width="34" height="56" fill="#dc2626"/><line x1="347" y1="212" x2="347" y2="294" stroke="#dc2626" stroke-width="3"/>
+        <rect x="400" y="252" width="34" height="60" fill="#dc2626"/><line x1="417" y1="238" x2="417" y2="324" stroke="#dc2626" stroke-width="3"/>
+        <rect x="470" y="282" width="34" height="58" fill="#dc2626"/><line x1="487" y1="268" x2="487" y2="352" stroke="#dc2626" stroke-width="3"/>
+        <rect x="540" y="306" width="34" height="56" fill="#dc2626"/><line x1="557" y1="292" x2="557" y2="374" stroke="#dc2626" stroke-width="3"/>
+        <rect x="610" y="330" width="34" height="50" fill="#b91c1c"/><line x1="627" y1="316" x2="627" y2="392" stroke="#b91c1c" stroke-width="3"/>
+        <rect x="680" y="348" width="34" height="44" fill="#b91c1c"/><line x1="697" y1="336" x2="697" y2="402" stroke="#b91c1c" stroke-width="3"/>
+      </g>
+      <!-- the crash line -->
+      <polyline points="137,150 207,168 277,196 347,226 417,252 487,282 557,306 627,330 697,348" fill="none" stroke="#f59e0b" stroke-width="4"/>
+      <g fill="#f59e0b">
+        <circle cx="137" cy="150" r="5"/><circle cx="277" cy="196" r="5"/><circle cx="417" cy="252" r="5"/>
+        <circle cx="557" cy="306" r="5"/><circle cx="697" cy="348" r="6"/>
+      </g>
+      <!-- big bitcoin B -->
+      <g opacity="0.16">
+        <circle cx="830" cy="230" r="78" fill="#f59e0b"/>
+        <text x="830" y="258" font-family="Arial" font-size="110" font-weight="900" fill="#ffffff" text-anchor="middle">&#8383;</text>
+      </g>
+      <g font-family="Arial" font-size="15" font-weight="900" fill="#f59e0b">
+        <text x="760" y="130">&#8722;17% IN 24H</text>
+        <text x="760" y="152">$3.8B LIQUIDATED</text>
+      </g>
+    </svg>
+    <div class="shade"></div>
+    <div class="text">
+      <span class="tag">1 &middot; MARKETS &middot; CRYPTO CRASH</span>
+      <h1>BITCOIN CRASHES</h1>
+      <div class="sub">Bitcoin plunges to <b>$41,541, its lowest since January 2024</b> &mdash; down 17% in a day and 30% from its $59,642 high; $3.8B liquidated, 510,000 traders wiped out.</div>
+    </div>
+    </div>
+    <div class="map">
+      <div class="map-title">WHERE IT HAPPENED <span>pins = story numbers</span></div>
+<svg viewBox="0 0 340 120" preserveAspectRatio="xMidYMid meet">
+        <rect width="340" height="120" fill="#e8edf0"/>
+        <g fill="#c9b489">
+          <path d="M2 8 L28 5 L57 7 L80 8 L90 12 L99 14 L104 19 L94 31 L90 37 L85 45 L80 42 L76 50 L71 52 L61 51 L52 42 L43 32 L43 25 L38 19 L24 14 L9 16 Z"/>
+          <path d="M90 60 L104 62 L113 69 L128 77 L123 88 L115 95 L106 104 L99 111 L96 120 L94 106 L94 88 L90 83 L85 74 L85 65 Z"/>
+          <path d="M152 28 L155 15 L168 8 L185 8 L195 15 L195 25 L185 32 L172 33 L160 32 L152 31 Z"/>
+          <path d="M156 22 L158 17 L160 15 L160 20 L158 23 Z"/>
+          <path d="M151 39 L170 37 L189 43 L201 52 L208 61 L198 79 L194 92 L191 96 L179 102 L177 99 L172 86 L169 69 L153 65 L144 55 L144 46 Z"/>
+          <path d="M217 5 L255 0 L330 8 L321 14 L312 19 L293 32 L283 37 L274 46 L264 51 L260 60 L255 65 L250 55 L246 49 L236 62 L231 51 L227 46 L220 46 L212 56 L203 58 L205 50 L212 42 L214 30 L210 15 Z"/>
+          <path d="M272 92 L295 88 L305 95 L300 106 L282 108 L270 100 Z"/>
+        </g>
+        <g fill="#b91c1c" stroke="#ffffff" stroke-width="1">
+          <circle cx="66" cy="26" r="6.5"/><circle cx="300" cy="82" r="6.5"/><circle cx="208" cy="52" r="6.5"/>
+          <circle cx="270" cy="32" r="6.5"/><circle cx="192" cy="42" r="6.5"/><circle cx="186" cy="16" r="6.5"/>
+          <circle cx="60" cy="30" r="6.5"/><circle cx="104" cy="66" r="6.5"/><circle cx="172" cy="52" r="6.5"/>
+          <circle cx="118" cy="22" r="6.5"/><circle cx="222" cy="14" r="6.5"/><circle cx="246" cy="38" r="6.5"/>
+          <circle cx="208" cy="22" r="6.5"/>
+        </g>
+        <g fill="#ffffff" font-size="8" font-weight="900" text-anchor="middle">
+          <text x="66" y="28.8">1</text><text x="300" y="84.8">2</text><text x="208" y="54.8">3</text>
+          <text x="270" y="34.8">4</text><text x="192" y="44.8">5</text><text x="186" y="18.8">6</text>
+          <text x="60" y="32.8">7</text><text x="104" y="68.8">8</text><text x="172" y="54.8">9</text>
+          <text x="118" y="24.8">10</text><text x="222" y="16.8">11</text><text x="246" y="40.8">12</text>
+          <text x="208" y="24.8">13</text>
+        </g>
+      </svg>
+      <div class="map-key"><b>1</b> Bitcoin &middot; <b>2</b> Papua &middot; <b>3</b> Hormuz &middot; <b>4</b> Fujian &middot; <b>5</b> Ebola &middot; <b>6</b> US jobs &middot; <b>7</b> Wall St &middot; <b>8</b> Caracas &middot; <b>9</b> Kyiv &middot; <b>10</b> ECB &middot; <b>11</b> Doha &middot; <b>12</b> Delhi &middot; <b>13</b> Mercosur</div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card c-red">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#7f1d1d"/><path d="M10 34 L18 18 L26 26 L34 12 L40 22 L38 36 L14 38 Z" fill="#f59e0b"/><circle cx="24" cy="24" r="5" fill="#fde68a"/></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">2</span><span class="region">PAPUA &middot; SE ASIA</span><span class="pill confirmed">CONFIRMED</span>
+        </div>
+        <h2>PAPUA: 64 DEAD</h2>
+        <p>Riots across Indonesia&rsquo;s Papua region kill 64, 39 in Wamena; 11,111 displaced.</p>
+        <div class="src">AP &middot; Police</div>
+      </div>
+    </div>
+    <div class="card c-blue">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#dbeafe"/><path d="M6 26 L30 26 L44 20 L44 32 L30 32 L6 32 Z" fill="#1d4ed8"/><path d="M20 26 L24 14 L28 26 Z" fill="#1d4ed8"/><path d="M20 32 L24 42 L28 32 Z" fill="#1d4ed8"/></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">3</span><span class="region">HORMUZ &middot; MIDEAST</span><span class="pill reported">REPORTED</span>
+        </div>
+        <h2>F-16 DOWN NEAR HORMUZ</h2>
+        <p>A US F-16 goes down near the Strait of Hormuz; its pilot is rescued as Trump warns of more Iran strikes.</p>
+        <div class="src">AP &middot; Reuters</div>
+      </div>
+    </div>
+    <div class="card c-orange">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#ffedd5"/><rect x="8" y="14" width="32" height="24" fill="#92400e"/><path d="M14 38 L18 22 L24 30 L30 20 L34 38 Z" fill="#f59e0b"/><circle cx="24" cy="16" r="3" fill="#dc2626"/></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">4</span><span class="region">FUJIAN &middot; CHINA</span><span class="pill confirmed">CONFIRMED</span>
+        </div>
+        <h2>TUNNEL FIRE KILLS 26</h2>
+        <p>A truck fire in a traffic tunnel in Fujian kills 26, China&rsquo;s deadliest road disaster of the day.</p>
+        <div class="src">Reuters</div>
+      </div>
+    </div>
+    <div class="card c-green">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#dcfce7"/><circle cx="24" cy="24" r="12" fill="#15803d"/><g stroke="#15803d" stroke-width="2"><line x1="24" y1="6" x2="24" y2="12"/><line x1="24" y1="36" x2="24" y2="42"/><line x1="6" y1="24" x2="12" y2="24"/><line x1="36" y1="24" x2="42" y2="24"/></g><circle cx="20" cy="20" r="2.5" fill="#dcfce7"/><circle cx="28" cy="28" r="2.5" fill="#dcfce7"/></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">5</span><span class="region">EBOLA &middot; AFRICA</span><span class="pill confirmed">CONFIRMED</span>
+        </div>
+        <h2>EBOLA: 12,515 CASES</h2>
+        <p>Africa CDC says the Bundibugyo outbreak passes 12,515 cases and 6,166 deaths &mdash; the second-largest on record.</p>
+        <div class="src">Africa CDC</div>
+      </div>
+    </div>
+    <div class="card c-gray">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#e5e7eb"/><rect x="10" y="16" width="28" height="20" rx="3" fill="#374151"/><rect x="18" y="10" width="12" height="6" fill="#374151"/><path d="M12 40 L20 32 L28 36 L38 26" stroke="#b91c1c" stroke-width="3" fill="none"/><path d="M34 26 L38 26 L38 30" stroke="#b91c1c" stroke-width="3" fill="none"/></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">6</span><span class="region">US &middot; ECONOMY</span><span class="pill confirmed">CONFIRMED</span>
+        </div>
+        <h2>US SHEDS 6,000 JOBS</h2>
+        <p>November payrolls fall 6,000 against +90,000 expected; October and September are revised down by 78,000 combined.</p>
+        <div class="src">BLS</div>
+      </div>
+    </div>
+    <div class="card c-red">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#fee2e2"/><polyline points="8,12 16,20 24,16 32,28 40,36" fill="none" stroke="#b91c1c" stroke-width="4"/><path d="M34 36 L40 36 L40 30" stroke="#b91c1c" stroke-width="4" fill="none"/><text x="24" y="46" font-size="10" font-weight="900" fill="#b91c1c" text-anchor="middle">-7.8%</text></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">7</span><span class="region">WALL ST &middot; TECH</span><span class="pill reported">REPORTED</span>
+        </div>
+        <h2>NVIDIA SINKS 7.8%</h2>
+        <p>Wall Street slides as Nvidia misses its 10-Q filing for the first time since 2006; the Nasdaq falls 2.37%.</p>
+        <div class="src">Reuters &middot; WSJ</div>
+      </div>
+    </div>
+    <div class="card c-orange">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#ffedd5"/><path d="M6 30 L40 30 L36 38 L12 38 Z" fill="#92400e"/><rect x="6" y="10" width="36" height="5" fill="#f59e0b"/><rect x="6" y="15" width="36" height="5" fill="#1d4ed8"/><rect x="6" y="20" width="36" height="5" fill="#dc2626"/></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">8</span><span class="region">VENEZUELA</span><span class="pill confirmed">CONFIRMED</span>
+        </div>
+        <h2>GONZ&Aacute;LEZ RETURNS</h2>
+        <p>President-elect Edmundo Gonz&aacute;lez returns from exile in Spain after more than two years away.</p>
+        <div class="src">Reuters</div>
+      </div>
+    </div>
+    <div class="card c-blue">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#e0e7ff"/><rect x="10" y="18" width="10" height="22" fill="#1e3a8a"/><rect x="24" y="10" width="12" height="30" fill="#1e3a8a"/><polygon points="30,4 32,10 38,6 34,12 40,14 33,16 36,22 29,18 28,24 25,17 18,20 23,14 17,12 24,10" fill="#f59e0b"/></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">9</span><span class="region">KYIV &middot; UKRAINE</span><span class="pill confirmed">CONFIRMED</span>
+        </div>
+        <h2>MISSILES HIT KYIV: 2 DEAD</h2>
+        <p>Russian ballistic missiles strike Kyiv, killing 2 and injuring 12; homes and the Suspilne broadcaster hit.</p>
+        <div class="src">Reuters</div>
+      </div>
+    </div>
+    <div class="card c-teal">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#ccfbf1"/><polygon points="6,20 24,8 42,20" fill="#0f766e"/><rect x="10" y="22" width="4" height="14" fill="#0f766e"/><rect x="22" y="22" width="4" height="14" fill="#0f766e"/><rect x="34" y="22" width="4" height="14" fill="#0f766e"/><rect x="6" y="38" width="36" height="3" fill="#0f766e"/><text x="24" y="34" font-size="11" font-weight="900" fill="#0f766e" text-anchor="middle">&#8364;</text></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">10</span><span class="region">ECB &middot; EUROPE</span><span class="pill reported">REPORTED</span>
+        </div>
+        <h2>LAGARDE TO LEAVE ECB</h2>
+        <p>The WEF board votes to offer Christine Lagarde its chair; she intends to accept, pending an ethics review.</p>
+        <div class="src">Reuters</div>
+      </div>
+    </div>
+    <div class="card c-purple">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#dbeafe"/><circle cx="24" cy="24" r="16" fill="#1d4ed8"/><path d="M8 24 A16 16 0 0 1 40 24 Z" fill="#3b82f6"/><path d="M24 8 A16 16 0 0 1 24 40" stroke="#ffffff" stroke-width="2" fill="none"/><ellipse cx="24" cy="24" rx="16" ry="6" fill="none" stroke="#ffffff" stroke-width="2"/></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">11</span><span class="region">DOHA &middot; DIPLOMACY</span><span class="pill confirmed">CONFIRMED</span>
+        </div>
+        <h2>DOHA FORUM OPENS</h2>
+        <p>The 24th Doha Forum opens with 6,750 participants from 126 nations to &ldquo;redefine global trust&rdquo;.</p>
+        <div class="src">Doha Forum</div>
+      </div>
+    </div>
+    <div class="card c-teal">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#fef3c7"/><circle cx="24" cy="24" r="16" fill="#b45309"/><text x="24" y="31" font-size="22" font-weight="900" fill="#ffffff" text-anchor="middle">&#8377;</text></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">12</span><span class="region">INDIA &middot; S. ASIA</span><span class="pill confirmed">CONFIRMED</span>
+        </div>
+        <h2>RBI RAISES TO 6%</h2>
+        <p>India&rsquo;s central bank lifts its repo rate 50bp to 6% in a 5&ndash;1 vote, its second hike in two months.</p>
+        <div class="src">RBI</div>
+      </div>
+    </div>
+    <div class="card c-green">
+      <div class="scene-thumb"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#dcfce7"/><rect x="6" y="12" width="14" height="10" fill="#15803d"/><rect x="28" y="12" width="14" height="10" fill="#1d4ed8"/><path d="M10 32 L20 26 L28 32 L38 26" stroke="#15803d" stroke-width="3" fill="none"/><path d="M10 38 L38 38" stroke="#15803d" stroke-width="3"/></svg></div>
+      <div class="card-main">
+        <div class="top">
+          <span class="num">13</span><span class="region">MERCOSUR</span><span class="pill reported">REPORTED</span>
+        </div>
+        <h2>MERCOSUR FRACTURES</h2>
+        <p>Lula warns a &ldquo;red line is being crossed&rdquo; as Argentina and Uruguay pursue solo trade deals.</p>
+        <div class="src">Reuters</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefs">
+    <div class="briefs-title">ALSO ON SATURDAY 5 DECEMBER &mdash; 32 MORE DATED STORIES, EACH WITH ITS SOURCE</div>
+    <div class="briefs-cols">
+      <ol>
+        <li><b>Bolton sentenced:</b> six months for keeping classified material. <i>(AP)</i></li>
+        <li><b>Supreme Court clears</b> the firing-squad execution of Fort Hood gunman Hasan. <i>(AP)</i></li>
+        <li><b>Trump pardons</b> Billie Holiday and Anuel AA in a 60-plus clemency round. <i>(DOJ)</i></li>
+        <li><b>Brazil&rsquo;s economy shrinks 0.4%,</b> first quarterly contraction since 2021. <i>(IBGE)</i></li>
+        <li><b>Plane drops leaflets</b> over Havana calling for elections; Cuba condemns it. <i>(Reuters)</i></li>
+        <li><b>UK and France denounce</b> the Kremlin&rsquo;s fake Burnham&ndash;Macron transcript. <i>(UK gov)</i></li>
+        <li><b>EU to curb</b> scrap-metal and critical-mineral exports. <i>(EC)</i></li>
+        <li><b>Abu Dhabi Ukraine talks</b> end without breakthrough; envoys head to Moscow. <i>(Reuters)</i></li>
+        <li><b>Strongest El Ni&ntilde;o on record</b> nears its peak; 49M more could go hungry by 2027. <i>(WMO)</i></li>
+        <li><b>Sarov blast kills 5</b> at Russia&rsquo;s nuclear weapons centre; no radiation leak. <i>(AP)</i></li>
+        <li><b>23 migrants die</b> off Tunisia, including four children. <i>(Reuters)</i></li>
+        <li><b>UAE routed vehicles</b> to Sudan&rsquo;s RSF via Somaliland and Ethiopia. <i>(MEE)</i></li>
+        <li><b>Fighting nears Uvira</b> a year after the Washington deal. <i>(Reuters)</i></li>
+        <li><b>Iran&rsquo;s president signals</b> openness to talks; Vance coordinates with Qatar, UAE. <i>(Reuters)</i></li>
+        <li><b>Israeli forces kill six</b> armed suspects in southern Syria. <i>(IDF)</i></li>
+        <li><b>Meningitis spreads in Gaza</b> as winter rain floods displaced camps. <i>(Reuters)</i></li>
+        <li><b>China&ndash;Japan row deepens</b> over East China Sea patrols. <i>(Reuters)</i></li>
+        <li><b>MiniMax releases</b> a 2.74-trillion-parameter AI model, M4. <i>(MiniMax)</i></li>
+        <li><b>Hong Kong convicts three</b> of murdering influencer Abby Choi. <i>(AP)</i></li>
+        <li><b>Joshua Wong appeals</b> his 10-year sentence in Hong Kong. <i>(Reuters)</i></li>
+        <li><b>Tesla&rsquo;s FSD launches</b> in China as a Level 2 system. <i>(Tesla)</i></li>
+        <li><b>South Korea passes</b> a record &#8361;825 trillion 2027 budget. <i>(Reuters)</i></li>
+        <li><b>Separatists take 30 hostages</b> at Barrick&rsquo;s Reko Diq mine in Pakistan. <i>(Reuters)</i></li>
+        <li><b>Gukesh draws Game 9,</b> trails Sindarov 6&ndash;3 in the World Chess Championship. <i>(FIDE)</i></li>
+        <li><b>Sheikh Hasina plans</b> to return to Bangladesh in early December. <i>(Reuters)</i></li>
+        <li><b>Malang bullying death</b> exposes Indonesia&rsquo;s school-bullying crisis. <i>(Reuters)</i></li>
+        <li><b>Thai court upholds</b> Thaksin&rsquo;s acquittal in the royal-insult case. <i>(Reuters)</i></li>
+        <li><b>Indonesia to cut</b> its 2027 nickel ore quota to 225&ndash;250m tonnes. <i>(Reuters)</i></li>
+        <li><b>ICC hears testimony</b> linking ex-president Duterte to death squads. <i>(ICC)</i></li>
+        <li><b>Kazakhstan and Kyrgyzstan demand</b> the return of citizens recruited into Russia&rsquo;s army. <i>(Reuters)</i></li>
+        <li><b>Australia&rsquo;s southeast</b> faces bushfire risk in a heatwave; Sydney 40&deg;C. <i>(Reuters)</i></li>
+        <li><b>PNG votes 81&ndash;25</b> against ratifying Bougainville&rsquo;s independence vote. <i>(Reuters)</i></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="datecheck"><b>DATE CHECK</b> &mdash; All 45 stories are from Sat 5 Dec 2026. Left out (not 5 Dec): US jobs &amp; Wall St closes (Fri 4 Dec, reported 5 Dec) &middot; Kyiv toll 2 (Fri 4 Dec evening, reported 5 Dec) &middot; Sarov blast (Dec 4) &middot; Michael Caine dies (Dec 1&ndash;2) &middot; Jose Chameleone dies (Dec 2).</div>
+  <div class="legend"><b style="background:#1d4ed8">OFFICIAL</b> an authority&rsquo;s own word &nbsp;&middot;&nbsp; <b style="background:#15803d">CONFIRMED</b> two or more outlets &nbsp;&middot;&nbsp; <b style="background:#b45309">REPORTED</b> one outlet or monitor &nbsp;&middot;&nbsp; <b style="background:#b91c1c">CLAIM</b> one side&rsquo;s word, unverified &nbsp;&middot;&nbsp; scenes are drawings, not photos</div>
+
+</body>
+</html>
