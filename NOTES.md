@@ -104,3 +104,29 @@ line-chart, new simplified map, fresh card copy):
   authored; covered by the v2 session trim in the bundle).
 
 NOT submitted yet — waiting for user's explicit submit yes.
+
+## v3 — zoom check fixes (6 Dec 12:19 WIB)
+
+User asked to check dates + zoom for errors before submitting. Found and
+fixed 4 blemishes (verified by re-render + 2x zoom crops):
+1. Card 8 (González) body overflowed its card — "than two years." +
+   "Reuters" spilled below the border. Shortened body to "González
+   returns from exile in Spain after more than two years."
+2. Card 13 (Mercosur) source sat on the card's bottom edge. Shortened
+   body to "Lula warns of a 'red line' as Argentina and Uruguay chase
+   solo deals."
+3. DATE CHECK was self-contradictory: it said "Left out (not 5 Dec): US
+   jobs & Wall St closes · Kyiv toll 2" while those stories ARE on the
+   page. Reworded: "All 21 stories happened or were first reported on
+   Sat 5 Dec 2026. Friday figures reported Sat: US jobs & Wall St closes
+   (4 Dec data) · Kyiv toll 2 (4 Dec evening). Not 5 Dec, left out:
+   Sarov blast (4 Dec) · Michael Caine dies (1–2 Dec) · Jose Chameleone
+   dies (2 Dec)."
+4. Map pin 3 (Hormuz) sat on the Africa shape; moved it east onto
+   Asia's western edge (208,56) and Doha (11) to (220,42) so the two
+   Middle East pins are distinct. Hero "$59,642" price label was
+   clipped at the top — removed both price labels (deck already states
+   both prices).
+Dates re-verified: all 21 stories match SOURCES.md as 5 Dec (reported).
+entry.png now 317,755 bytes, sha256 171d84c8…; main.py twice
+byte-identical.
