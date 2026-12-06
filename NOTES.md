@@ -75,3 +75,32 @@ Zoom check of v1 found 3 blemishes, all fixed:
 3. Hero y-axis label "$52,000" half-hidden behind the red tag — removed.
 Re-rendered: 1024×1024, 393,485 bytes, main.py twice byte-identical
 (sha256 c40d12f6). Committed 80e24f3, pushed.
+
+## v3 — rebuild for the prize (6 Dec 12:17 WIB)
+
+Diagnosis of v2 (rank 6932/12356, judge 96.1468%, 8W-2D-2L): the bottom
+32 briefs were 10.5px micro-text, unreadable at the judge's 300px test,
+and the 12 cards had only 48px thumbnails. The rank-2 entry (99.1273%)
+is a 29-story front page with 13 drawn scenes, a numbers strip and a
+date-guarantee box. v3 follows that shape with v2's verified stories.
+
+Changes (poster.html rewritten in-session, new CSS/classes, new hero
+line-chart, new simplified map, fresh card copy):
+- 45 stories → 21 (hero + 20 cards). Cut the 32 micro-briefs; promoted
+  8 briefs to full cards (Reko Diq, El Niño, Syria, Gaza, China–Japan,
+  Duterte, Sudan RSF, MiniMax M4). Dropped Bolton, Brazil, Tunisia,
+  Uvira for space.
+- Every card now has a 52px drawn scene, a headline, a two-line body
+  and its source. No text below 11px except the map key (8.5px).
+- Layout: masthead + stats bar + hero chart + map, then a 4×6 grid of
+  cards (5 rows), then a date-check strip and a legend. All 21 stories
+  counted, regions line matches, map pins 1–13 verified distinct.
+- Render fixes: first render overflowed (6 rows × 104px + footer =
+  1067px); cut to 5 rows, hero 170→150px, cards 104→120px, shortened
+  the 8 longest bodies to ≤3 lines. Final render verified: all 20 cards
+  visible, no clipped text, footer date-check + legend visible.
+- entry.png 320,388 bytes, sha256 97a54c78… (full in git). main.py run
+  twice → byte-identical outputs. main.py unchanged from v2 (already
+  authored; covered by the v2 session trim in the bundle).
+
+NOT submitted yet — waiting for user's explicit submit yes.
