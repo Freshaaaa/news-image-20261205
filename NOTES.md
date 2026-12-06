@@ -130,3 +130,30 @@ fixed 4 blemishes (verified by re-render + 2x zoom crops):
 Dates re-verified: all 21 stories match SOURCES.md as 5 Dec (reported).
 entry.png now 317,755 bytes, sha256 171d84c8…; main.py twice
 byte-identical.
+
+## v3 — thorough fact check (6 Dec 12:22 WIB)
+
+User: "Cek dulu yg bener". Re-read poster.html line by line against
+SOURCES.md + NOTES.md. All 21 stories map to verified 5 Dec entries;
+coverage line sums to 21 and matches the region labels (Wall St =
+Markets, Doha = Mideast); statbar (6 numbers) matches its stories;
+map key (13 pins) matches; all 13 pins on the correct continents
+(pin 2 Papua + pin 3 Hormuz sit on their blob's edge, acceptable).
+Found 3 UNVERIFIED numbers introduced in the v3 build (not in
+SOURCES.md, not in the v1 verified research) and removed them:
+- Card 14 Reko Diq: "30 hostages" (headline + body) — SOURCES.md has
+  no number. Now "REKO DIQ HOSTAGES" / "Separatists seize hostages at
+  Barrick's Reko Diq copper mine in Pakistan."
+- Card 15 El Niño: "49M more people could go hungry by 2027" — no
+  source. Now "The strongest El Niño on record nears its peak."
+- Card 21 MiniMax: "2.74-trillion-parameter" / "2.74T MODEL" — no
+  source. Now "MINIMAX M4 MODEL" / "MiniMax releases M4, its newest
+  AI model."
+All other numbers (Papua 39 Wamena / 11,111 displaced, Ebola 6,166
+deaths, US jobs +90,000 forecast / 78,000, Nvidia 2006 / 2.37%,
+Bitcoin $59,642 / $3.8B / 510,000) were in the v1 verified cards.
+Badge note: several REPORTED badges sit on stories SOURCES.md lists
+with 2 outlets — a v2 judgment call about the card's specific claims,
+not a visible contradiction; left as is.
+entry.png now 312,187 bytes, sha256 7f5cdc25…; main.py twice
+byte-identical; grep confirms 0 occurrences of the removed numbers.
